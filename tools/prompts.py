@@ -4,9 +4,10 @@
     python tools/prompts.py front              # 第 1 步：正面主图（NB3 / GPT Image / Seedream 三种写法）
     python tools/prompts.py video --tier 8     # 第 3 步：转头视频，每段的模式、首尾帧、提示词、保存文件名、花费
                                                #   --tier 2（只看左右）| 4 | 8 | 16（任意方向，外圈要先做完辐条）
-    python tools/prompts.py ends               # 可选：用改图模型出每个方向的「尾帧」（让视频转到指定角度）
+    python tools/prompts.py ends               # 可选：用改图模型出每个方向的「尾帧」（视频停在这张图上，身体更稳）
 
 提示词出处：12-09 实跑（Seedance 2.5 首尾帧 720p 4 秒，橘猫 / 兵马俑各 16 段，方向全对）+ 12-11 改图实测（NB3 / GPT Image 2.6 / Seedream 5.5）
++ 12-11 尾帧实测（往左、往左上各 1 段）
 + 各家官方提示词指南（「只改 X，其余不变」要把不变的东西列出来；透明底要用参数，提示词里也写；首尾帧两张图画幅要一致）。
 """
 import json, sys, pathlib, argparse
@@ -74,7 +75,7 @@ elif args.what == "video":
     n = len(spokes) + len(ring)
     print(f"# 第 3 步：转头视频（档位 {args.tier}：{len(spokes)} 条辐条" + (f" + {len(ring)} 段外圈" if ring else "") + f"，共 {n} 段）\n")
     print("通用设置：Seedance 2.5 · 4 秒 · 720p · 画幅 3:4（首尾帧两张图要同一画幅）· 每段只生成 1 次，看过检查再决定要不要重抽。")
-    print("辐条用首尾帧模式，只给首帧（平台若分「首帧」「首尾帧」两种任务，就选首帧任务）。给可选尾图时用首尾帧任务。")
+    print("辐条用首尾帧模式，只给首帧（平台若分「首帧」「首尾帧」两种任务，就选首帧任务）。给可选尾图时用首尾帧任务，提示词换成 `prompts.py ends` 末尾那段。")
     print("声音不用管（只用画面）。下载后按「保存为」的文件名放进 input/video/。\n")
     print(f"花费参考：按 Seedance 2.5 720p 4 秒约 80 积分/段估，共约 {80 * n} 积分（各平台计价不同，以实际为准）。\n")
     k = 0
@@ -107,9 +108,23 @@ elif args.what == "ends":
     print("# 可选：每个方向的尾帧（改图）。输入 input/first_frame.jpg，存 input/ends/<方向>.jpg（去元数据的 JPG、3:4）\n")
     print("实测（12-11）：只有 GPT Image 2.6 能在身体不动的前提下转出约 35° 的头（身体轮廓重合 99.8%）；NB3 只转约 10°（不能当尾帧）；"
           "Seedream 5.5 转得大但整个身体跟着转、挪位（重合 93%），不能当尾帧。所以这一步用 GPT Image 2.6。")
-    print("用了尾帧，视频就会准确停在这个角度，八段幅度一致；外圈也可以直接拿这些尾帧当首尾帧，和辐条同时生成（不用等辐条做完）。这条路线没整套实跑过，先拿一个方向试。\n")
+    print("带尾帧补视频的实测（12-11，Seedance 2.5 首尾帧模式 720p 4 秒，往左、往左上各 1 段，对照是只给首帧的同方向两段）：")
+    print("- 两头都锁住：视频第 0 帧、最后一帧和给的两张图，轮廓重合都在 99.8% 以上。尾帧转多少，视频就转多少。")
+    print("- GPT Image 2.6 的尾帧：身体基本不动（外套和爪子最后一帧对第 0 帧的平均色差，只给首帧 23–26，给尾帧 6–8），转到一半的帧也更清楚。")
+    print("- NB3 的尾帧只转约 10°，视频就只转这么多，幅度不到只给首帧时的一半。所以尾帧别用 NB3 出。")
+    print("- 要用把首尾帧锁住的首尾帧模式。有的平台只把这两张图当参考（相近但不完全匹配），尾帧会被越过去；主体大小和首帧不一样的尾帧还会把整段带偏。")
+    print("- 小代价：最后几帧会比中间清楚；转到尽头那一帧，身体纹理会变一下（尾帧是改图模型整张重画的）。")
+    print("- 没测：其余六个方向；外圈直接拿相邻两张尾帧当首尾帧、和辐条同时生成。先拿一个方向试。\n")
     for d, t in TURN.items():
         print(f"## {d}\nEdit this image. Keep everything identical: the same subject ({S['who_en']}), the same accessories, colors, texture, lighting, scale, camera framing "
               f"and the same flat green background. {S['body_en'].capitalize()} and everything below the neck stay exactly in place, pixel-aligned. "
               f"Only the head (with {S['head_extra_en']} attached) rotates: the subject {t}. It must be a real, clearly visible 3D head turn, not a tiny tilt. "
               "No new objects, no text, no extra shadows.\n")
+    PLACE_V = {"L": "画面左边（观众看过去的左边）", "R": "画面右边（观众看过去的右边）", "U": "画面正上方", "D": "画面正下方的地面",
+               "UL": "画面左上方（观众看过去的左上角）", "UR": "画面右上方（观众看过去的右上角）",
+               "DL": "画面左下方（观众看过去的左下角）", "DR": "画面右下方（观众看过去的右下角）"}
+    print("# 带尾帧补视频时的提示词（首帧 input/first_frame.jpg，尾帧 input/ends/<方向>.jpg；往左、往左上是 12-11 实跑原文，其余方向只换了方位词）\n")
+    for d, where in PLACE_V.items():
+        print(f"## {d}　保存为 input/video/C_{d}.mp4\n纯绿幕前，{S['who_zh']}。固定机位，镜头完全不动，不推不拉不摇。{S['body_zh']}保持不动；只有头部（连同{S['head_extra_zh']}）"
+              f"在整整 4 秒里缓慢、匀速、连续地转动：从第一帧的正脸，平滑地转到最后一帧看向{where}的姿势，中途不停顿、不来回晃，眼睛一直看着转动的方向。"
+              "动作连贯平滑，不眨眼，不张嘴。绿色背景纯色、均匀、没有阴影和光斑，不出现其他物体，不要出现文字。\n")

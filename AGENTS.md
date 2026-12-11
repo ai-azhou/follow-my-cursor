@@ -38,7 +38,7 @@ Windows PowerShell 中把 `python3 …` 换成 `py -3 …`。停止服务用 `St
 kit.json                 选好档位后改 tier，主体描述填 subject（提示词会自动填进去）
 input/front.png          正面主图：透明底 PNG 或纯绿底
 input/first_frame.jpg    视频首帧（tools/first_frame.py 生成）
-input/ends/<方向>.jpg     可选：每个方向的尾帧（GPT Image 改图）
+input/ends/<方向>.jpg     可选：每个方向的尾帧（GPT Image 改图，见 tools/prompts.py ends）
 input/video/C_L.mp4 …    辐条视频：从正面转到某方向（方向名 L R U D UL UR DL DR，都是观众看过去的方向）
 input/video/ring_L_UL.mp4 外圈视频：从一个方向转到相邻方向（16 段才要）
 input/video/bridge_L_UL.mp4 本机补帧补的外圈（tools/bridge.py 生成）
@@ -59,6 +59,8 @@ check/                   检查图
 | 6 | 看效果 | `python3 tools/serve.py`，打开地址；`?debug=1` 看朝向面板 | 头跟着鼠标连续转、不闪、不重影；停下时画面清楚 |
 
 辐条用首尾帧模式，只给首帧。平台若分「首帧」「首尾帧」两种任务，只给首帧时选「首帧」。没有照片时，`prompts.py front` 也会打印三家的文生图写法。
+
+可选：给每条辐条一张尾帧。`python3 tools/prompts.py ends` 会打印每个方向的改图提示词、带尾帧时的视频提示词和实测结论。视频会停在这张图上，身体更稳、帧更清楚。尾帧用 GPT Image 出；NB3 的转头图只转约 10°，视频也只会转这么多。要在把首尾帧锁住的首尾帧模式下用，只把图当参考的模式不行。实测只有往左、往左上两个方向，先拿一个方向试，用户看过再决定要不要全做。
 
 ### 构建报告
 
