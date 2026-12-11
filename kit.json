@@ -1,0 +1,13 @@
+{
+  "_说明": "选好档位后 Agent 改 tier（2、4、8 或 16，本机补外圈用 8）。按用户的主体改 subject。build 是帧图参数，head 留空时自动从图里量。",
+  "subject": {
+    "who_zh": "一只戴米色毛线帽、穿蓝色羽绒服的橘猫，胸像",
+    "who_en": "an orange tabby cat wearing a beige knitted beanie and a blue puffer jacket, bust portrait",
+    "body_zh": "身体、衣服和两只前爪",
+    "body_en": "the body, the jacket and the two front paws",
+    "head_extra_zh": "帽子和耳朵",
+    "head_extra_en": "the hat and the ears"
+  },
+  "tier": "2",
+  "build": { "per_unit": 32, "out_height": 800, "equalize": true, "quality": 78, "head_fraction": 0.6 }
+}

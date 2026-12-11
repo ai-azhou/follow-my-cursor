@@ -1,0 +1,440 @@
+{
+ "ok": true,
+ "preview_published": true,
+ "requested_tier": "16",
+ "missing": [],
+ "coverage": {
+  "spokes": [
+   "D",
+   "DL",
+   "DR",
+   "L",
+   "R",
+   "U",
+   "UL",
+   "UR"
+  ],
+  "rings": [
+   "ring_DL_L",
+   "ring_DR_D",
+   "ring_D_DL",
+   "ring_L_UL",
+   "ring_R_DR",
+   "ring_UL_U",
+   "ring_UR_R",
+   "ring_U_UR"
+  ],
+  "bridges": []
+ },
+ "conflicts": [],
+ "segments": [
+  {
+   "id": "C_D",
+   "file": "C_D.mp4",
+   "kind": "spoke",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "first_frame_diff": 6.8,
+   "direction_cos": 1.0,
+   "head_shift_px": 172.7,
+   "motion_peak": 1.674,
+   "motion_ends_at": 0.85,
+   "ok": true,
+   "picked": 33
+  },
+  {
+   "id": "C_DL",
+   "file": "C_DL.mp4",
+   "kind": "spoke",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "first_frame_diff": 6.8,
+   "direction_cos": 0.95,
+   "head_shift_px": 134.7,
+   "motion_peak": 1.362,
+   "motion_ends_at": 0.79,
+   "ok": true,
+   "picked": 33
+  },
+  {
+   "id": "C_DR",
+   "file": "C_DR.mp4",
+   "kind": "spoke",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "first_frame_diff": 6.8,
+   "direction_cos": 0.96,
+   "head_shift_px": 145.4,
+   "motion_peak": 1.514,
+   "motion_ends_at": 0.78,
+   "ok": true,
+   "picked": 33
+  },
+  {
+   "id": "C_L",
+   "file": "C_L.mp4",
+   "kind": "spoke",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "first_frame_diff": 6.8,
+   "direction_cos": 1.0,
+   "head_shift_px": 106.9,
+   "motion_peak": 0.75,
+   "motion_ends_at": 0.89,
+   "ok": true,
+   "picked": 33
+  },
+  {
+   "id": "C_R",
+   "file": "C_R.mp4",
+   "kind": "spoke",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "first_frame_diff": 6.8,
+   "direction_cos": 1.0,
+   "head_shift_px": 69.2,
+   "motion_peak": 0.986,
+   "motion_ends_at": 0.69,
+   "ok": true,
+   "picked": 33
+  },
+  {
+   "id": "C_U",
+   "file": "C_U.mp4",
+   "kind": "spoke",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "first_frame_diff": 2.5,
+   "direction_cos": 1.0,
+   "head_shift_px": 73.8,
+   "motion_peak": 0.665,
+   "motion_ends_at": 0.81,
+   "ok": true,
+   "picked": 33
+  },
+  {
+   "id": "C_UL",
+   "file": "C_UL.mp4",
+   "kind": "spoke",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "first_frame_diff": 6.8,
+   "direction_cos": 0.95,
+   "head_shift_px": 51.7,
+   "motion_peak": 0.871,
+   "motion_ends_at": 0.84,
+   "ok": true,
+   "picked": 33
+  },
+  {
+   "id": "C_UR",
+   "file": "C_UR.mp4",
+   "kind": "spoke",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "first_frame_diff": 6.8,
+   "direction_cos": 0.76,
+   "head_shift_px": 42.8,
+   "motion_peak": 0.896,
+   "motion_ends_at": 0.64,
+   "ok": true,
+   "picked": 33
+  },
+  {
+   "id": "ring_DL_L",
+   "file": "ring_DL_L.mp4",
+   "kind": "ring",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "DL_diff": 2.1,
+   "L_diff": 2.8,
+   "forward_diff": 2.4,
+   "reverse_diff": 35.0,
+   "direction_cos": 0.71,
+   "head_shift_px": 44.7,
+   "motion_peak": 0.603,
+   "motion_ends_at": 0.88,
+   "ok": true,
+   "picked": 26
+  },
+  {
+   "id": "ring_DR_D",
+   "file": "ring_DR_D.mp4",
+   "kind": "ring",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "DR_diff": 2.0,
+   "D_diff": 2.6,
+   "forward_diff": 2.3,
+   "reverse_diff": 40.7,
+   "direction_cos": 0.96,
+   "head_shift_px": 174.4,
+   "motion_peak": 1.394,
+   "motion_ends_at": 0.86,
+   "ok": true,
+   "picked": 26
+  },
+  {
+   "id": "ring_D_DL",
+   "file": "ring_D_DL.mp4",
+   "kind": "ring",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "D_diff": 2.1,
+   "DL_diff": 2.9,
+   "forward_diff": 2.5,
+   "reverse_diff": 39.7,
+   "direction_cos": 0.96,
+   "head_shift_px": 168.3,
+   "motion_peak": 1.066,
+   "motion_ends_at": 0.9,
+   "ok": true,
+   "picked": 26
+  },
+  {
+   "id": "ring_L_UL",
+   "file": "ring_L_UL.mp4",
+   "kind": "ring",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "L_diff": 2.0,
+   "UL_diff": 2.3,
+   "forward_diff": 2.2,
+   "reverse_diff": 31.0,
+   "direction_cos": 0.66,
+   "head_shift_px": 86.7,
+   "motion_peak": 1.4,
+   "motion_ends_at": 0.81,
+   "ok": true,
+   "picked": 26
+  },
+  {
+   "id": "ring_R_DR",
+   "file": "ring_R_DR.mp4",
+   "kind": "ring",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "R_diff": 2.0,
+   "DR_diff": 2.4,
+   "forward_diff": 2.2,
+   "reverse_diff": 37.2,
+   "direction_cos": 0.25,
+   "head_shift_px": 83.8,
+   "motion_peak": 1.266,
+   "motion_ends_at": 0.78,
+   "ok": true,
+   "picked": 26
+  },
+  {
+   "id": "ring_UL_U",
+   "file": "ring_UL_U.mp4",
+   "kind": "ring",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "UL_diff": 2.0,
+   "U_diff": 3.1,
+   "forward_diff": 2.6,
+   "reverse_diff": 33.2,
+   "direction_cos": 0.99,
+   "head_shift_px": 41.7,
+   "motion_peak": 0.434,
+   "motion_ends_at": 0.88,
+   "ok": true,
+   "picked": 26
+  },
+  {
+   "id": "ring_UR_R",
+   "file": "ring_UR_R.mp4",
+   "kind": "ring",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "UR_diff": 2.0,
+   "R_diff": 1.8,
+   "forward_diff": 1.9,
+   "reverse_diff": 26.6,
+   "direction_cos": 0.68,
+   "head_shift_px": 73.7,
+   "motion_peak": 0.763,
+   "motion_ends_at": 0.81,
+   "ok": true,
+   "picked": 26
+  },
+  {
+   "id": "ring_U_UR",
+   "file": "ring_U_UR.mp4",
+   "kind": "ring",
+   "frames": 97,
+   "input_size": [
+    834,
+    1112
+   ],
+   "working_size": [
+    834,
+    1112
+   ],
+   "green_border": 1.0,
+   "U_diff": 2.1,
+   "UR_diff": 2.7,
+   "forward_diff": 2.4,
+   "reverse_diff": 34.6,
+   "direction_cos": 0.87,
+   "head_shift_px": 32.0,
+   "motion_peak": 0.449,
+   "motion_ends_at": 0.76,
+   "ok": true,
+   "picked": 26
+  }
+ ],
+ "thresholds": {
+  "aspect_ratio": 0.75,
+  "aspect_ratio_tolerance": 0.02,
+  "min_video_frames": 8,
+  "green_border_min": 0.85,
+  "first_frame_diff_max": 18,
+  "outer_endpoint_diff_max": 22,
+  "reverse_diff_ratio_max": 0.8,
+  "direction_cos_min": 0.35,
+  "head_shift_width_min": 0.02
+ },
+ "tier": "16",
+ "frames": 449,
+ "size": [
+  591,
+  800
+ ],
+ "megabytes": 21.4,
+ "head": {
+  "u": 0.509,
+  "v": 0.26
+ },
+ "sharpness_wiggle": {
+  "before": [
+   0.021,
+   0.286
+  ],
+  "after": [
+   0.009,
+   0.051
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+input/
+check/
+web/.serve.pid
+web/frames.failed.json
+__pycache__/
+*.pyc
+tools/rife/*.pkl
+node_modules/
+.DS_Store

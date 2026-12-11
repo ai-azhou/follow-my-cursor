@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>看着你</title>
+<style>
+  :root { --bg: #f4efe6; --ink: #1f1d1a; --mute: rgba(31, 29, 26, .55); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "Helvetica Neue", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+  #stage { position: fixed; inset: 0; width: 100vw; height: 100dvh; touch-action: none; }
+  .hud { position: fixed; left: 20px; top: 16px; font: 12px/1.8 ui-monospace, Menlo, monospace; color: var(--mute); pointer-events: none; }
+  .hud b { color: var(--ink); font-weight: 600; }
+  .hint { position: fixed; left: 0; right: 0; bottom: 18px; text-align: center; font-size: 13px; color: var(--mute); pointer-events: none; }
+  #dbg { position: fixed; right: 16px; top: 16px; width: 160px; height: 160px; background: rgba(255,255,255,.85); border-radius: 8px; display: none; }
+  .err { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; font-size: 14px; line-height: 1.7; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div class="hud">档位 <b id="tier">…</b> · 帧 <b id="nf">…</b><br>朝向 <b id="deg">0° / 0°</b></div>
+<div class="hint">移动鼠标（手机上拖动手指），它会看过去</div>
+<canvas id="dbg" width="320" height="320"></canvas>
+<script type="module">
+import { start } from './engine.js';
+const q = new URLSearchParams(location.search);
+const TIER = { '16': '任意方向（16 段）', '8+': '八个方向', 'yaw': '只看左右', 'partial': '部分方向' };
+let cfg = {};
+try {
+  const response = await fetch('config.json');
+  if (response.ok) cfg = await response.json();
+} catch (e) {}
+try {
+  const kit = await start({ canvas: document.getElementById('stage'), ...cfg });
+  const G = kit.graph;
+  document.getElementById('tier').textContent = TIER[G.tier] || G.tier;
+  document.getElementById('nf').textContent = G.frames.length;
+  const yawDeg = cfg.yawDeg ?? 45, pitchDeg = cfg.pitchDeg ?? 25;
+  const debug = q.get('debug') === '1', dbg = document.getElementById('dbg'), c = dbg.getContext('2d');
+  if (debug) dbg.style.display = 'block';
+  kit.onPose(({ pose, want }) => {
+    document.getElementById('deg').textContent = `${Math.round(pose[0] * yawDeg)}° / ${Math.round(pose[1] * pitchDeg)}°`;
+    if (!debug) return;
+    const s = 130, o = 160;
+    c.clearRect(0, 0, 320, 320); c.fillStyle = '#999';
+    for (const p of G.pose) c.fillRect(o + p[0] * s - 1.5, o - p[1] * s - 1.5, 3, 3);
+    c.fillStyle = '#e33'; c.beginPath(); c.arc(o + want[0] * s, o - want[1] * s, 7, 0, 7); c.fill();
+    c.fillStyle = '#23f'; c.beginPath(); c.arc(o + pose[0] * s, o - pose[1] * s, 7, 0, 7); c.fill();
+  });
+} catch (e) {
+  const panel = document.createElement('div');
+  panel.className = 'err';
+  const message = document.createElement('div');
+  const detail = document.createElement('small');
+  detail.textContent = e.message;
+  message.append('预览加载失败。请检查构建报告，再刷新网页。', document.createElement('br'), detail);
+  panel.append(message);
+  document.body.append(panel);
+}
+</script>
+</body>
+</html>
